@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>청학골 · 홍보각 · 경복궁 · 한궈 고기집 · 만석 닭강정 · 란조라면 · 지스김밥 메뉴 주문</title>
+<title>청학골 · 홍보각 · 경복궁 · 한궈 고기집 · 만석 닭강정 · 하마스시 · 란조라면 · 지스김밥 메뉴 주문</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
@@ -1342,6 +1342,293 @@ const RESTAURANT_MS = {
 </script>
 <script>
 // ============================================================
+//  하마스시 (濱寿司 HAMA-SUSHI) 메뉴 데이터 (hama.js) — 매장 주문 태블릿 기준
+// ------------------------------------------------------------
+//  [수정 방법]
+//  · 메뉴 추가   : items 배열 안에 아래 한 줄 추가
+//      { name: "한국어 이름", cn: "English name", price: 가격, img: "photos/hama/파일명.webp" }
+//  · cn 칸에는 태블릿의 영문 메뉴명을 넣었습니다 (이름 옆에 작게 표시)
+//  · img(사진)   : 선택 항목 — 있으면 사진 카드로 표시, 사진을 누르면 크게 보기
+//  · photoMenu   : true 이면 사진 카드(2열) 레이아웃으로 표시
+// ============================================================
+
+const RESTAURANT_HAMA = {
+  id: "hama",
+  name: "하마스시",
+  mark: "濱",              // 로고 글자 (카드·아이콘에 표시)
+  tagline: "회전초밥 · 濱寿司 HAMA-SUSHI",
+  currency: "元",          // 화폐 단위 (예: "원", "¥", "元")
+  accent: "#1d3f73",        // 브랜드 컬러 (버튼·강조색)
+  accent2: "#d2393b",       // 그라데이션용 보조 컬러
+  photoMenu: true,
+
+  categories: [
+    {
+      name: "추천 · 3종 모둠",
+      cn: "Recommendation",
+      items: [
+        { name: "캐러멜 아부리 초밥 3종", cn: "3 Kinds of Flamed Caramel Sushi", price: 15, img: "photos/hama/p055.webp" },
+        { name: "인기 초밥 3종", cn: "3 Kinds of Popular Sushi Platters", price: 15, img: "photos/hama/p056.webp" },
+        { name: "연어 초밥 3종 모둠", cn: "3 Kinds of Sushi Platter of Salmon", price: 15, img: "photos/hama/p057.webp" },
+        { name: "연어 초밥 3종", cn: "Three Kinds of Salmon Sushi", price: 15, img: "photos/hama/p058.webp" },
+        { name: "참치 초밥 3종 모둠", cn: "3 Kinds of Tuna Sushi Platters", price: 15, img: "photos/hama/p059.webp" },
+        { name: "참치 비교 3종 (比一比)", cn: "3 Kinds of Tuna Sushi Platters (Tasting)", price: 15, img: "photos/hama/p060.webp" },
+        { name: "새우 초밥 3종", cn: "3 Kinds of Shrimp Sushi Platters", price: 15, img: "photos/hama/p061.webp" },
+        { name: "조개 초밥 3종", cn: "3 Kinds of Shell Sushi Platters", price: 15, img: "photos/hama/p062.webp" },
+        { name: "아부리 초밥 3종", cn: "3 Kinds of Grilled Sushi Platters", price: 15, img: "photos/hama/p063.webp" },
+        { name: "인기 군함 3종", cn: "3 Kinds of Popular Gunkan Platters", price: 15, img: "photos/hama/p064.webp" },
+      ],
+    },
+    {
+      name: "기간 한정",
+      cn: "Limited Time",
+      items: [
+        { name: "은대구 튀김 초밥", cn: "Black Cod Tempura Nigiri", price: 15, img: "photos/hama/p040.webp" },
+        { name: "대왕 붕장어 튀김 초밥", cn: "Large-Cut Anago Tempura", price: 15, img: "photos/hama/p041.webp" },
+        { name: "붉은새우 날치알 마요 김말이", cn: "Red Shrimp & Tobiko Nori Wrap w/ Mayo", price: 8, img: "photos/hama/p042.webp" },
+        { name: "불맛 우설 초밥 (파소금)", cn: "Torched Beef Tongue Scallion Salt", price: 20, img: "photos/hama/p043.webp" },
+        { name: "불맛 우설 초밥 (흑후추 소스)", cn: "Torched Beef Tongue Black Pepper Sauce", price: 20, img: "photos/hama/p044.webp" },
+        { name: "불맛 우설 초밥 (무즙)", cn: "Torched Beef Tongue Grated Daikon", price: 20, img: "photos/hama/p045.webp" },
+        { name: "불맛 우설 초밥 (유자 미소)", cn: "Torched Beef Tongue Yuzu Miso", price: 20, img: "photos/hama/p046.webp" },
+      ],
+    },
+    {
+      name: "연어",
+      cn: "Salmon",
+      items: [
+        { name: "대왕 연어 초밥", cn: "Large Cutting Salmon Sushi", price: 15, img: "photos/hama/p065.webp" },
+        { name: "연어", cn: "Salmon", price: 10, img: "photos/hama/p066.webp" },
+        { name: "아보카도 연어", cn: "Avocado & Salmon", price: 10, img: "photos/hama/p067.webp" },
+        { name: "매콤소스 아보카도 연어", cn: "Spicy Sauce Avocado Salmon Sushi", price: 10, img: "photos/hama/p068.webp" },
+        { name: "연어 뱃살", cn: "Salmon Belly", price: 10, img: "photos/hama/p069.webp" },
+        { name: "크림치즈 연어", cn: "Salmon Sushi with Smooth Cheese", price: 10, img: "photos/hama/p070.webp" },
+        { name: "캐러멜 아부리 연어", cn: "Flamed Caramel Salmon Sushi", price: 10, img: "photos/hama/p071.webp" },
+        { name: "캐러멜 아부리 연어 뱃살", cn: "Flamed Caramel Salmon Belly Sushi", price: 10, img: "photos/hama/p072.webp" },
+        { name: "캐러멜 아부리 대왕 연어", cn: "Flamed Caramel Large Cutting Salmon Sushi", price: 15, img: "photos/hama/p073.webp" },
+        { name: "아부리 대왕 연어", cn: "Flamed Large Cutting Salmon Sushi", price: 15, img: "photos/hama/p074.webp" },
+        { name: "치즈 아부리 연어", cn: "Flamed Salmon with Cheese", price: 10, img: "photos/hama/p075.webp" },
+        { name: "연어 날치알 마요 아부리", cn: "Braised Salmon with Smelt Roe Sushi", price: 10, img: "photos/hama/p076.webp" },
+        { name: "소금구이 연어", cn: "Salted Grilled Salmon Sushi", price: 10, img: "photos/hama/p077.webp" },
+      ],
+    },
+    {
+      name: "참치 · 흰살생선",
+      cn: "Tuna · White Fish",
+      items: [
+        { name: "대왕 참치 초밥", cn: "Large Cutting Tuna Sushi", price: 15, img: "photos/hama/p078.webp" },
+        { name: "참다랑어 뱃살", cn: "Bluefin Tuna Belly Sushi", price: 20, img: "photos/hama/p079.webp" },
+        { name: "아부리 참치 뱃살", cn: "Flamed Tuna Belly", price: 20, img: "photos/hama/p080.webp" },
+        { name: "참치 & 참치 샐러드", cn: "Tuna and Tuna Salad Sushi", price: 10, img: "photos/hama/p081.webp" },
+        { name: "참치 2종", cn: "Two Kinds of Tuna", price: 8, img: "photos/hama/p082.webp" },
+        { name: "참치", cn: "Tuna", price: 10, img: "photos/hama/p083.webp" },
+        { name: "다진 참치", cn: "Minced Tuna Sushi", price: 10, img: "photos/hama/p084.webp" },
+        { name: "날개다랑어", cn: "Albacore Tuna Sushi", price: 10, img: "photos/hama/p085.webp" },
+        { name: "아부리 날개다랑어", cn: "Flamed Albacore Tuna Sushi", price: 10, img: "photos/hama/p086.webp" },
+        { name: "참치 중뱃살", cn: "Tuna Mid-Belly", price: 15, img: "photos/hama/p087.webp" },
+        { name: "아부리 참치", cn: "Braised Tuna Sushi", price: 15, img: "photos/hama/p088.webp" },
+        { name: "참치 날치알 마요 아부리", cn: "Braised Tuna w/ Smelt Roe Sushi", price: 10, img: "photos/hama/p089.webp" },
+        { name: "소금구이 참치", cn: "Salted Grilled Tuna Sushi", price: 10, img: "photos/hama/p090.webp" },
+        { name: "치즈 아부리 참치", cn: "Braised Tuna and Cheese Sushi", price: 10, img: "photos/hama/p091.webp" },
+        { name: "아보카도 참치", cn: "Avocado & Tuna", price: 10, img: "photos/hama/p092.webp" },
+        { name: "매콤소스 아보카도 참치", cn: "Spicy Sauce Avocado Tuna Sushi", price: 10, img: "photos/hama/p093.webp" },
+        { name: "금눈돔", cn: "Splendid Alfonsino", price: 10, img: "photos/hama/p094.webp" },
+        { name: "아부리 금눈돔", cn: "Torched Kinmedai", price: 10, img: "photos/hama/p095.webp" },
+        { name: "아부리 대왕 초절임 고등어", cn: "Flamed Large-Cut Vinegar Marinated Mackerel", price: 10, img: "photos/hama/p096.webp" },
+      ],
+    },
+    {
+      name: "새우 · 게 · 조개",
+      cn: "Shrimp · Crab · Shellfish",
+      items: [
+        { name: "날치알 아르헨티나 붉은새우", cn: "Argentine Shrimp Sushi with Tobikko", price: 15, img: "photos/hama/p097.webp" },
+        { name: "소금구이 아르헨티나 붉은새우", cn: "Salted Grilled Argentine Shrimp Sushi", price: 15, img: "photos/hama/p098.webp" },
+        { name: "아르헨티나 붉은새우", cn: "Argentine Shrimp Sushi", price: 15, img: "photos/hama/p099.webp" },
+        { name: "단새우", cn: "Sweet Shrimp", price: 10, img: "photos/hama/p100.webp" },
+        { name: "새우", cn: "Shrimp", price: 10, img: "photos/hama/p101.webp" },
+        { name: "아보카도 새우", cn: "Avocado & Shrimp", price: 10, img: "photos/hama/p102.webp" },
+        { name: "매콤소스 아보카도 새우", cn: "Spicy Sauce Avocado Shrimp Sushi", price: 10, img: "photos/hama/p103.webp" },
+        { name: "크림치즈 새우", cn: "Shrimp Sushi with Smooth Cheese", price: 10, img: "photos/hama/p104.webp" },
+        { name: "새우 날치알 마요 아부리", cn: "Braised Shrimp with Smelt Roe Sushi", price: 10, img: "photos/hama/p105.webp" },
+        { name: "캐러멜 아부리 새우", cn: "Flamed Caramel Shrimp Sushi", price: 10, img: "photos/hama/p106.webp" },
+        { name: "치즈 아부리 새우", cn: "Flamed Cheese & Shrimp", price: 10, img: "photos/hama/p107.webp" },
+        { name: "새우튀김 초밥", cn: "Shrimp Tempura", price: 10, img: "photos/hama/p108.webp" },
+        { name: "키조개", cn: "Atrina Pectinata", price: 10, img: "photos/hama/p109.webp" },
+        { name: "자숙 가리비", cn: "Cooked Scallop", price: 10, img: "photos/hama/p110.webp" },
+        { name: "소라", cn: "Conch", price: 10, img: "photos/hama/p111.webp" },
+        { name: "피조개", cn: "Ark Shell", price: 15, img: "photos/hama/p112.webp" },
+        { name: "아부리 피조개", cn: "Flamed Ark Shell Sushi", price: 15, img: "photos/hama/p113.webp" },
+        { name: "붉은새우 날치알 김말이", cn: "Red Shrimp & Tobiko Nori Wrap", price: 8, img: "photos/hama/p114.webp" },
+        { name: "킹크랩 튀김 초밥", cn: "King Crab Tempura Sushi", price: 10, img: "photos/hama/p115.webp" },
+        { name: "킹크랩 마요 아부리", cn: "Braised King Crab Sushi", price: 10, img: "photos/hama/p116.webp" },
+        { name: "게맛살", cn: "Kanikama", price: 10, img: "photos/hama/p117.webp" },
+        { name: "가리비 날치알 마요 아부리", cn: "Braised Scallops w/ Smelt Roe Sushi", price: 10, img: "photos/hama/p118.webp" },
+        { name: "치즈 아부리 가리비", cn: "Flamed Cheese Scallop Sushi", price: 10, img: "photos/hama/p119.webp" },
+        { name: "캐러멜 아부리 가리비", cn: "Flamed Caramel Scallops Sushi", price: 10, img: "photos/hama/p120.webp" },
+      ],
+    },
+    {
+      name: "장어 · 계란",
+      cn: "Eel · Egg",
+      items: [
+        { name: "아부리 대왕 장어", cn: "Flamed Large-Cut Eel", price: 8, img: "photos/hama/p121.webp" },
+        { name: "캐러멜 대왕 장어", cn: "Caramelized Large-Cut Eel", price: 8, img: "photos/hama/p122.webp" },
+        { name: "대왕 붕장어 소금구이", cn: "Large-Cut Salt-Grilled Anago", price: 8, img: "photos/hama/p123.webp" },
+        { name: "캐러멜 대왕 붕장어 소금구이", cn: "Caramelized Large-Cut Salt-Grilled Anago", price: 8, img: "photos/hama/p124.webp" },
+        { name: "아부리 민물장어", cn: "Flamed Freshwater Eel", price: 10, img: "photos/hama/p125.webp" },
+        { name: "캐러멜 아부리 장어", cn: "Flamed Eel with Caramel Glaze", price: 10, img: "photos/hama/p126.webp" },
+        { name: "날치알 아부리 장어", cn: "Flamed Roasted Eel Sushi with Tobikko", price: 10, img: "photos/hama/p127.webp" },
+        { name: "치즈 장어", cn: "Grilled Eel Sushi with Melt Cheese", price: 10, img: "photos/hama/p128.webp" },
+        { name: "계란", cn: "Tamago", price: 10, img: "photos/hama/p129.webp" },
+        { name: "캐러멜 아부리 계란", cn: "Flamed Caramel Tamagoyaki Sushi", price: 10, img: "photos/hama/p130.webp" },
+        { name: "날치알 아부리 계란", cn: "Flamed Tamagoyaki Sushi with Tobikko", price: 10, img: "photos/hama/p131.webp" },
+        { name: "아부리 계란", cn: "Flamed Tamagoyaki Sushi", price: 10, img: "photos/hama/p132.webp" },
+        { name: "치즈 계란 아부리", cn: "Flamed Cheese & Egg", price: 10, img: "photos/hama/p133.webp" },
+        { name: "붕장어 구이", cn: "Grilled Star Eel Sushi", price: 10, img: "photos/hama/p134.webp" },
+        { name: "아부리 대왕 장어 & 계란", cn: "Flamed Large-Cut Freshwater Eel & Egg Sushi", price: 10, img: "photos/hama/p135.webp" },
+      ],
+    },
+    {
+      name: "오징어 · 문어",
+      cn: "Squid · Octopus",
+      items: [
+        { name: "오징어", cn: "Squid", price: 10, img: "photos/hama/p136.webp" },
+        { name: "오징어 튀김 초밥", cn: "Squid Tempura", price: 10, img: "photos/hama/p137.webp" },
+        { name: "달콤소스 오징어 튀김", cn: "Squid Tempura with Sweet Sauce", price: 10, img: "photos/hama/p138.webp" },
+        { name: "아부리 오징어", cn: "Flamed Squid", price: 10, img: "photos/hama/p139.webp" },
+        { name: "양념 오징어", cn: "Marinated Squid Sushi", price: 10, img: "photos/hama/p140.webp" },
+        { name: "문어", cn: "Octopus", price: 10, img: "photos/hama/p141.webp" },
+        { name: "두툼한 광어 지느러미", cn: "Thick-Cut Flounder Engawa", price: 10, img: "photos/hama/p142.webp" },
+        { name: "소금 아부리 광어 지느러미", cn: "Torch-Seared Flounder Engawa with Salt", price: 10, img: "photos/hama/p143.webp" },
+      ],
+    },
+    {
+      name: "육류",
+      cn: "Meat",
+      items: [
+        { name: "소고기 푸아그라", cn: "Beef Foie Gras Sushi", price: 15, img: "photos/hama/p144.webp" },
+        { name: "치즈 아부리 소고기", cn: "Flamed Beef Sushi with Cheese", price: 10, img: "photos/hama/p145.webp" },
+        { name: "이탈리안 햄버그", cn: "Italy Chopped Steak", price: 10, img: "photos/hama/p146.webp" },
+        { name: "치즈 햄버그", cn: "Chopped Steak & Cheese", price: 10, img: "photos/hama/p147.webp" },
+        { name: "햄버그", cn: "Chopped Steak", price: 10, img: "photos/hama/p148.webp" },
+        { name: "소고기 바비큐 소스", cn: "Beef BBQ Sauce Sushi", price: 10, img: "photos/hama/p149.webp" },
+        { name: "김치 삼겹살", cn: "Pork Belly with Kimchi Sushi", price: 10, img: "photos/hama/p150.webp" },
+        { name: "파소금 삼겹살", cn: "Pork Belly w/ Scallion Salt Sauce Sushi", price: 10, img: "photos/hama/p151.webp" },
+        { name: "대왕 푸아그라", cn: "Large Cut Foie Gras", price: 15, img: "photos/hama/p152.webp" },
+        { name: "캐러멜 대왕 푸아그라", cn: "Large-Sliced Caramelized Foie Gras", price: 15, img: "photos/hama/p153.webp" },
+      ],
+    },
+    {
+      name: "군함 · 유부초밥",
+      cn: "Gunkan · Inari",
+      items: [
+        { name: "붉은새우 날치알 마요 군함", cn: "Red Shrimp and Tobiko Mayo Gunkan", price: 10, img: "photos/hama/p154.webp" },
+        { name: "아귀간 유자 젤리 군함", cn: "Anglerfish Liver & Yuzu Vinegar Jelly Gunkan", price: 10, img: "photos/hama/p155.webp" },
+        { name: "열빙어알 군함", cn: "Smelt Roe", price: 10, img: "photos/hama/p156.webp" },
+        { name: "가리비 날치알 군함", cn: "Scallop & Flying Fish Roe Gunkan", price: 10, img: "photos/hama/p157.webp" },
+        { name: "참치마요 샐러드 군함", cn: "Tuna Mayo Salad", price: 10, img: "photos/hama/p158.webp" },
+        { name: "캐러멜 아부리 유부초밥", cn: "Flamed Caramel Inari Sushi", price: 10, img: "photos/hama/p159.webp" },
+        { name: "유부초밥", cn: "Inari", price: 10, img: "photos/hama/p160.webp" },
+      ],
+    },
+    {
+      name: "따뜻한 요리",
+      cn: "Hot Pot · Udon",
+      items: [
+        { name: "붉은새우 날치알 계란찜", cn: "Chawanmushi with Red Shrimp & Tobiko", price: 20, img: "photos/hama/p047.webp" },
+        { name: "명란 크림 우동", cn: "Mentaiko Cream Udon", price: 15, img: "photos/hama/p048.webp" },
+        { name: "명란 크림 우동 + 온천계란", cn: "Mentaiko Cream Udon with Onsen Egg", price: 20, img: "photos/hama/p049.webp" },
+        { name: "마라 해물 전골", cn: "Spicy Mala Seafood Hot Pot", price: 28, img: "photos/hama/p050.webp" },
+        { name: "마라 해물 전골 + 우동", cn: "Spicy Mala Seafood Hot Pot with Udon", price: 33, img: "photos/hama/p051.webp" },
+        { name: "일본식 해물 전골", cn: "Japanese-Style Seafood Hot Pot", price: 32, img: "photos/hama/p052.webp" },
+        { name: "일본식 해물 전골 + 우동", cn: "Japanese-Style Seafood Hot Pot w/ Udon", price: 37, img: "photos/hama/p053.webp" },
+        { name: "온천계란", cn: "Onsen Egg", price: 6, img: "photos/hama/p054.webp" },
+        { name: "스키야키", cn: "Sukiyaki", price: 28, img: "photos/hama/p161.webp" },
+      ],
+    },
+    {
+      name: "튀김",
+      cn: "Fried Foods",
+      items: [
+        { name: "은대구 · 호박 튀김 모둠", cn: "Black Cod & Pumpkin Tempura Assortment", price: 25, desc: "은대구 · 새우 · 호박 · 차조기잎", img: "photos/hama/p162.webp" },
+        { name: "새우튀김 모둠", cn: "Shrimps Tempura Platter", price: 15, img: "photos/hama/p163.webp" },
+        { name: "더블 치즈 감자튀김", cn: "Double Cheese Fries", price: 15, img: "photos/hama/p164.webp" },
+        { name: "감자튀김", cn: "French Fries", price: 10, img: "photos/hama/p165.webp" },
+        { name: "전갱이 튀김", cn: "Fried Horse Mackerel Steak", price: 10, desc: "가시 주의", img: "photos/hama/p166.webp" },
+        { name: "난반 치킨", cn: "Nanban Style Fried Chicken", price: 15, img: "photos/hama/p167.webp" },
+        { name: "가라아게", cn: "Fried Chicken", price: 15, img: "photos/hama/p168.webp" },
+        { name: "닭연골 튀김", cn: "Chicken Gristle", price: 15, img: "photos/hama/p169.webp" },
+        { name: "오징어 튀김", cn: "Deep Fried Squid", price: 10, img: "photos/hama/p170.webp" },
+        { name: "튀김 꼬치 3종", cn: "Three Kinds of Fried String", price: 15, img: "photos/hama/p171.webp" },
+        { name: "치즈스틱", cn: "New Cheese Sticks", price: 15, img: "photos/hama/p172.webp" },
+        { name: "타코야키", cn: "Octopus Balls", price: 10, img: "photos/hama/p173.webp" },
+        { name: "오코노미야키", cn: "Japanese Savoury Pancake", price: 10, img: "photos/hama/p174.webp" },
+        { name: "닭날개 튀김", cn: "Fried Chicken Wings", price: 15, img: "photos/hama/p175.webp" },
+        { name: "새우튀김", cn: "Fried Shrimps", price: 10, img: "photos/hama/p176.webp" },
+      ],
+    },
+    {
+      name: "디저트",
+      cn: "Dessert",
+      items: [
+        { name: "초코 몽블랑", cn: "Chocolate Mont Blanc", price: 15, img: "photos/hama/p017.webp" },
+        { name: "밤 몽블랑", cn: "Chestnut Mont Blanc", price: 15, img: "photos/hama/p018.webp" },
+        { name: "말차 케이크", cn: "Matcha Cake", price: 15, img: "photos/hama/p019.webp" },
+        { name: "치즈 케이크", cn: "Cheese Cake", price: 15, img: "photos/hama/p020.webp" },
+        { name: "커피 젤리", cn: "Coffee Jelly", price: 6, img: "photos/hama/p021.webp" },
+        { name: "커피 젤리 & 바닐라 아이스크림", cn: "Coffee Jelly with Vanilla Ice Cream", price: 8, img: "photos/hama/p022.webp" },
+        { name: "청포도 젤리 & 바닐라 아이스크림", cn: "Green Grape Jelly w/ Vanilla Ice Cream", price: 8, img: "photos/hama/p023.webp" },
+        { name: "망고 젤리 & 바닐라 아이스크림", cn: "Mango Jelly with Vanilla Ice Cream", price: 8, img: "photos/hama/p024.webp" },
+        { name: "서머 젤리", cn: "Summer Jelly", price: 10, img: "photos/hama/p025.webp" },
+        { name: "말차 푸딩", cn: "Matcha Pudding", price: 10, img: "photos/hama/p026.webp" },
+        { name: "커스터드 푸딩", cn: "Custard Pudding", price: 10, img: "photos/hama/p027.webp" },
+        { name: "바닐라 아이스크림", cn: "Vanilla Ice Cream", price: 8, img: "photos/hama/p028.webp" },
+        { name: "말차 아이스크림", cn: "Matcha Ice Cream", price: 8, img: "photos/hama/p029.webp" },
+        { name: "초코 아이스크림", cn: "Chocolate Ice Cream", price: 8, img: "photos/hama/p030.webp" },
+        { name: "캐러멜 아이스크림", cn: "Caramel Ice Cream", price: 10, img: "photos/hama/p031.webp" },
+        { name: "딸기 바닐라 아이스크림", cn: "Strawberry Vanilla Ice Cream", price: 10, img: "photos/hama/p032.webp" },
+      ],
+    },
+    {
+      name: "음료",
+      cn: "Soft Drinks",
+      items: [
+        { name: "트리플 시트러스 자스민 드링크", cn: "Triple Citrus Jasmine Drink", price: 8, img: "photos/hama/p001.webp" },
+        { name: "아사이 블루베리 드링크", cn: "Acai Blueberry Drink", price: 8, img: "photos/hama/p002.webp" },
+        { name: "비타민나무열매 석류 블렌드 (ICE)", cn: "Sea Buckthorn & Pomegranate Blend (ICE)", price: 8, img: "photos/hama/p003.webp" },
+        { name: "구아바 라즈베리 드링크 (ICE)", cn: "Guava & Raspberry Drink (ICE)", price: 8, img: "photos/hama/p004.webp" },
+        { name: "트리플 시트러스 자스민 유산균 드링크", cn: "Triple Citrus Jasmine Probiotic Drink", price: 10, img: "photos/hama/p005.webp" },
+        { name: "아사이 블루베리 유산균 드링크", cn: "Acai Blueberry Probiotic Drink", price: 10, img: "photos/hama/p006.webp" },
+        { name: "비타민나무열매 석류 칼피스 (ICE)", cn: "Sea Buckthorn Pomegranate Calpis (ICE)", price: 10, img: "photos/hama/p007.webp" },
+        { name: "구아바 라즈베리 칼피스 (ICE)", cn: "Guava & Raspberry Calpis Drink (ICE)", price: 10, img: "photos/hama/p008.webp" },
+        { name: "초코 쿠키 크럼 밀크셰이크", cn: "Chocolate Cookie Crumb Milkshake", price: 10, img: "photos/hama/p009.webp" },
+        { name: "딸기 아이스 블렌디드", cn: "Strawberry Ice Blended", price: 10, img: "photos/hama/p010.webp" },
+        { name: "말차 코코넛 밀크", cn: "Matcha Coconut Milk", price: 10, img: "photos/hama/p011.webp" },
+        { name: "실론 레몬티 (ICE)", cn: "Ceylon Lemon Tea (ICE)", price: 8, img: "photos/hama/p012.webp" },
+        { name: "스프라이트", cn: "Sprite", price: 10, img: "photos/hama/p013.webp" },
+        { name: "콜라", cn: "Cola", price: 10, img: "photos/hama/p014.webp" },
+        { name: "칼피스", cn: "Calpis", price: 10, img: "photos/hama/p015.webp" },
+        { name: "매실 주스", cn: "Plum Juice", price: 10, img: "photos/hama/p016.webp" },
+      ],
+    },
+    {
+      name: "주류",
+      cn: "Alcohol",
+      items: [
+        { name: "생맥주", cn: "Draft Beer", price: 15, img: "photos/hama/p033.webp" },
+        { name: "하이볼", cn: "Highball", price: 15, img: "photos/hama/p034.webp" },
+        { name: "칼피스 하이볼", cn: "Calpis Highball", price: 15, img: "photos/hama/p035.webp" },
+        { name: "콜라 하이볼", cn: "Cola Highball", price: 15, img: "photos/hama/p036.webp" },
+        { name: "생맥주 (소)", cn: "Draft Beer (small)", price: 10, img: "photos/hama/p037.webp" },
+        { name: "사케 (차갑게)", cn: "Sake (cold)", price: 15, img: "photos/hama/p038.webp" },
+        { name: "사케 (따뜻하게)", cn: "Sake (hot)", price: 15, img: "photos/hama/p039.webp" },
+      ],
+    },
+  ],
+};
+
+</script>
+<script>
+// ============================================================
 //  란조라면 (穆蓝·兰州牛肉面) 메뉴 데이터 (lj.js)
 // ------------------------------------------------------------
 //  [수정 방법]
@@ -1901,8 +2188,8 @@ const RESTAURANT_JIS = {
 /* ============================================================
    앱 상태
    ============================================================ */
-const RESTAURANTS = [RESTAURANT_CHG, RESTAURANT_HBG, RESTAURANT_GBG, RESTAURANT_HG, RESTAURANT_MS, RESTAURANT_LJ, RESTAURANT_JIS];
-let currentId = null;              // "chg" | "hbg" | "gbg" | "hg" | "ms" | "lj" | "jis"
+const RESTAURANTS = [RESTAURANT_CHG, RESTAURANT_HBG, RESTAURANT_GBG, RESTAURANT_HG, RESTAURANT_MS, RESTAURANT_HAMA, RESTAURANT_LJ, RESTAURANT_JIS];
+let currentId = null;              // "chg" | "hbg" | "gbg" | "hg" | "ms" | "hama" | "lj" | "jis"
 // 저장된 카트에 새 음식점 키가 없으면 보충 (기존 사용자 호환)
 const carts = load("menu-carts", {});
 for (const r of RESTAURANTS) if (!carts[r.id]) carts[r.id] = {};
