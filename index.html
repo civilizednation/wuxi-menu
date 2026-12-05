@@ -37,6 +37,7 @@
   --on-accent: #ffffff;
   --radius: 16px;
   --stepper-off: #eceef2;
+  --price: #e03d12;          /* 메뉴 가격 색 (모든 음식점 공통) */
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
@@ -52,6 +53,7 @@
     --shadow-md: 0 8px 20px -8px rgba(0, 0, 0, .5);
     --shadow-sm: 0 2px 6px rgba(0, 0, 0, .35);
     --stepper-off: #262b36;
+    --price: #ffb347;
   }
 }
 :root[data-theme="dark"] {
@@ -67,6 +69,7 @@
   --shadow-md: 0 8px 20px -8px rgba(0, 0, 0, .5);
   --shadow-sm: 0 2px 6px rgba(0, 0, 0, .35);
   --stepper-off: #262b36;
+  --price: #ffb347;
 }
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -327,7 +330,8 @@ button:focus-visible, a:focus-visible, input:focus-visible {
   font-size: 14px; font-weight: 700; color: var(--muted);
   margin-top: 2px;
 }
-.item-price.hot { color: var(--accent); }
+.item-price.hot { color: var(--price); font-size: 16px; font-weight: 800; }
+.photo-grid .has-photo .item-price.hot { font-size: 19px; letter-spacing: -.01em; }
 
 /* 추가 버튼 / 수량 스테퍼 */
 .add-btn {
